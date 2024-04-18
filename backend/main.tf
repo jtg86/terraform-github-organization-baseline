@@ -8,12 +8,12 @@ terraform {
 
   backend "azurerm" {
     resource_group_name  = "rg-backend-tfstateJT"
-    storage_account_name = "sabetfs263gk2qo42"
+    storage_account_name = "sabetfs1wtjl5s5wy" # Oppdatert med det faktiske navnet
     container_name       = "tfstate"
     key                  = "backend.terraform.tfstate"
-
   }
 }
+
 
 provider "azurerm" {
   features {
@@ -76,11 +76,11 @@ resource "azurerm_key_vault" "kv_backend" {
     ]
 
     secret_permissions = [
-      "Get","List","Create"
+      "Get","List","Set"
     ]
 
     storage_permissions = [
-      "Get","List","Create"
+      "Get","List","Set"
     ]
   }
 }
